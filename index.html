@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO / GEO Audit — fff-online.com — May 2026</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #1a1a2e;
+      background: #f7f8fc;
+    }
+
+    /* ── Header ──────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+      color: #fff;
+      padding: 48px 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -60px; bottom: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .header-meta { font-size: 13px; opacity: .65; margin-bottom: 10px; letter-spacing: .05em; text-transform: uppercase; }
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 6px; }
+    header h1 span { color: #e94560; }
+    .header-sub { font-size: 1rem; opacity: .8; margin-bottom: 28px; }
+    .score-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 14px 24px;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: #f5a623; line-height: 1; }
+    .score-label { font-size: 13px; opacity: .75; line-height: 1.4; }
+
+    /* ── Layout ──────────────────────────────────── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ── TOC ─────────────────────────────────────── */
+    .toc {
+      background: #fff;
+      border: 1px solid #e2e6f0;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 36px 0 0;
+    }
+    .toc h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: #666; margin-bottom: 16px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 7px; }
+    .toc a { color: #0f3460; text-decoration: none; font-weight: 500; font-size: 14px; }
+    .toc a:hover { color: #e94560; text-decoration: underline; }
+
+    /* ── Sections ────────────────────────────────── */
+    section { margin-top: 48px; }
+    section h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f3460;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e6f0;
+      margin-bottom: 22px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    section h2 .emoji { font-size: 1.2rem; }
+    section h3 { font-size: 1rem; font-weight: 700; color: #1a1a2e; margin: 24px 0 10px; }
+    p { margin-bottom: 14px; }
+
+    /* ── Score Breakdown ─────────────────────────── */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .score-card {
+      background: #fff;
+      border: 1px solid #e2e6f0;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .score-card .cat { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #888; margin-bottom: 8px; }
+    .score-card .pts { font-size: 2rem; font-weight: 800; }
+    .score-card .max { font-size: 12px; color: #aaa; }
+    .score-card .bar { height: 5px; background: #e2e6f0; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+    .score-card .bar-fill { height: 100%; border-radius: 99px; }
+    .c1 .pts, .c1 .bar-fill { color: #e67e22; background: #e67e22; }
+    .c2 .pts, .c2 .bar-fill { color: #e67e22; background: #e67e22; }
+    .c3 .pts, .c3 .bar-fill { color: #27ae60; background: #27ae60; }
+    .c4 .pts, .c4 .bar-fill { color: #e94560; background: #e94560; }
+    .c5 .pts, .c5 .bar-fill { color: #e94560; background: #e94560; }
+    .score-total {
+      background: #0f3460;
+      color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-total .cat { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; margin-bottom: 6px; }
+    .score-total .pts { font-size: 2.5rem; font-weight: 800; color: #f5a623; }
+    .score-total .max { font-size: 13px; opacity: .6; }
+
+    /* ── Alert boxes ─────────────────────────────── */
+    .alert {
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      border-left: 4px solid;
+    }
+    .alert strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .alert-critical { background: #fff2f2; border-color: #e94560; color: #7d1a2a; }
+    .alert-warning  { background: #fff8ed; border-color: #f5a623; color: #7a4f00; }
+    .alert-info     { background: #f0f4ff; border-color: #0f3460; color: #0f3460; }
+    .alert-success  { background: #f0fbf4; border-color: #27ae60; color: #1a5c30; }
+
+    /* ── Tables ──────────────────────────────────── */
+    .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid #e2e6f0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+    thead tr { background: #0f3460; color: #fff; }
+    thead th { padding: 12px 14px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #f7f8fc; }
+    tbody tr:hover { background: #eef2fb; }
+    tbody td { padding: 10px 14px; border-bottom: 1px solid #e2e6f0; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* ── Badge pills ─────────────────────────────── */
+    .badge {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge-critical   { background: #fde8ec; color: #c0132b; }
+    .badge-high       { background: #fff0d6; color: #b36000; }
+    .badge-medium     { background: #fff8d6; color: #857000; }
+    .badge-low        { background: #e8f5e9; color: #2e7d32; }
+    .badge-pass       { background: #e8f5e9; color: #2e7d32; }
+    .badge-fail       { background: #fde8ec; color: #c0132b; }
+    .badge-warning    { background: #fff0d6; color: #b36000; }
+    .badge-opp-high   { background: #e3f2fd; color: #0d47a1; }
+    .badge-opp-medium { background: #e8f5e9; color: #1b5e20; }
+    .badge-opp-low    { background: #f3e5f5; color: #4a148c; }
+
+    /* ── Action plan cards ───────────────────────── */
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+    @media(max-width:680px){ .action-grid { grid-template-columns: 1fr; } }
+    .action-card { background: #fff; border: 1px solid #e2e6f0; border-radius: 12px; overflow: hidden; }
+    .action-card-header { padding: 14px 20px; font-weight: 700; font-size: 14px; }
+    .action-card-header.quick { background: #e3f2fd; color: #0d47a1; }
+    .action-card-header.strategic { background: #fff3e0; color: #bf360c; }
+    .action-card ul { padding: 16px 20px; list-style: none; }
+    .action-card ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13.5px;
+    }
+    .action-card ul li:last-child { border-bottom: none; }
+    .action-card ul li .action-title { font-weight: 600; color: #1a1a2e; margin-bottom: 3px; }
+    .action-card ul li .action-meta { font-size: 12px; color: #888; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+    .action-card ul li .action-meta span { display: flex; align-items: center; gap: 3px; }
+
+    /* ── Competitor table color coding ───────────── */
+    .winner-you  { background: #e8f5e9 !important; font-weight: 700; color: #2e7d32; }
+    .winner-comp { background: #fde8ec !important; color: #7d1a2a; }
+
+    /* ── Footer ──────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: #aaa;
+      border-top: 1px solid #e2e6f0;
+      margin-top: 60px;
+    }
+    footer a { color: #0f3460; }
+
+    /* ── Misc ────────────────────────────────────── */
+    code {
+      background: #eef2fb;
+      color: #0f3460;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+    }
+    ul.check-list { list-style: none; padding: 0; }
+    ul.check-list li { padding: 5px 0 5px 24px; position: relative; font-size: 14px; }
+    ul.check-list li::before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: 700; }
+    ul.check-list li.x::before { content: "✗"; color: #e94560; }
+    ul.check-list li.w::before { content: "⚠"; color: #f5a623; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════ -->
+<header>
+  <div style="max-width:1080px;margin:0 auto;padding:0 24px;">
+    <div class="header-meta">SEO / GEO Full Site Audit &nbsp;·&nbsp; May 2026</div>
+    <h1>Forum für Führungskräfte — <span>fff-online.com</span></h1>
+    <p class="header-sub">Comprehensive SEO & Generative Engine Optimization (GEO) audit covering technical health, on-page quality, keyword opportunities, content gaps, and competitor benchmarking.</p>
+    <div class="score-badge">
+      <div class="score-number">44</div>
+      <div class="score-label">Overall Score<br><span style="opacity:.6;">/&nbsp;100</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── TABLE OF CONTENTS ─────────────────────── -->
+  <nav class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#executive-summary">Executive Summary</a></li>
+      <li><a href="#score-breakdown">Score Breakdown</a></li>
+      <li><a href="#geo-critical">⚠️ GEO Critical Finding — AI Crawlers Blocked</a></li>
+      <li><a href="#keywords">Keyword Opportunity Table</a></li>
+      <li><a href="#onpage">On-Page Issues</a></li>
+      <li><a href="#content-gaps">Content Gap Analysis</a></li>
+      <li><a href="#technical">Technical SEO Checklist</a></li>
+      <li><a href="#competitors">Competitor Comparison</a></li>
+      <li><a href="#action-plan">Prioritized Action Plan</a></li>
+    </ol>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       1. EXECUTIVE SUMMARY
+  ══════════════════════════════════════════ -->
+  <section id="executive-summary">
+    <h2><span class="emoji">📋</span> Executive Summary</h2>
+    <p>
+      <strong>Forum für Führungskräfte (FFF)</strong> is a credible, established German executive training provider
+      (65,000+ participants, part of TALENTUS GmbH, Wiesbaden) with solid topical breadth across 13 subject categories
+      and 7 certification programs. The site runs on WordPress with Yoast SEO and maintains an active sitemap
+      across posts, pages, events, and topic areas.
+    </p>
+    <p>
+      However, the site has three critical problems actively limiting its growth:
+    </p>
+    <div class="alert alert-critical">
+      <strong>🚨 Critical #1 — All AI crawlers are blocked in robots.txt</strong>
+      This is catastrophic for GEO in 2026. GPTBot (ChatGPT), ClaudeBot, Google-Extended (AI Overviews),
+      meta-externalagent, Applebot-Extended, and Amazonbot are all disallowed. fff-online.com is
+      invisible in every AI-generated answer — while competitors like Haufe Akademie are cited freely.
+    </div>
+    <div class="alert alert-critical">
+      <strong>🚨 Critical #2 — Schema markup is entirely absent</strong>
+      No Course, Event, FAQ, Organization, or BreadcrumbList schema found anywhere on the site.
+      This prevents rich results (price, dates, ratings, FAQ accordions) from appearing in SERPs.
+    </div>
+    <div class="alert alert-warning">
+      <strong>⚠️ High #3 — Meta descriptions missing site-wide</strong>
+      Most course pages and core landing pages have no meta description. Google writes its own —
+      usually poorly — which hurts click-through rates significantly.
+    </div>
+    <p>
+      <strong>Biggest strength:</strong> Deep niche focus on executive/leadership training with named, credentialed
+      instructors and a practitioner-first content approach — a genuine differentiator vs. the broad Haufe
+      catalogue.
+    </p>
+    <p>
+      <strong>Overall assessment:</strong> <em>Solid foundation — targeted structural work needed.</em>
+      Fixing the three critical issues above alone would push the score from <strong>44 → ~65</strong> without
+      adding a single new page. Adding city landing pages and pillar content brings it to <strong>75+</strong>.
+    </p>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       2. SCORE BREAKDOWN
+  ══════════════════════════════════════════ -->
+  <section id="score-breakdown">
+    <h2><span class="emoji">🎯</span> Score Breakdown</h2>
+    <div class="score-grid">
+      <div class="score-card c1">
+        <div class="cat">Technical SEO</div>
+        <div class="pts">12</div>
+        <div class="max">/ 25</div>
+        <div class="bar"><div class="bar-fill" style="width:48%"></div></div>
+      </div>
+      <div class="score-card c2">
+        <div class="cat">On-Page SEO</div>
+        <div class="pts">13</div>
+        <div class="max">/ 25</div>
+        <div class="bar"><div class="bar-fill" style="width:52%"></div></div>
+      </div>
+      <div class="score-card c3">
+        <div class="cat">Content</div>
+        <div class="pts">14</div>
+        <div class="max">/ 25</div>
+        <div class="bar"><div class="bar-fill" style="width:56%"></div></div>
+      </div>
+      <div class="score-card c4">
+        <div class="cat">GEO / AI Visibility</div>
+        <div class="pts">2</div>
+        <div class="max">/ 15</div>
+        <div class="bar"><div class="bar-fill" style="width:13%"></div></div>
+      </div>
+      <div class="score-card c5">
+        <div class="cat">Competitor Standing</div>
+        <div class="pts">3</div>
+        <div class="max">/ 10</div>
+        <div class="bar"><div class="bar-fill" style="width:30%"></div></div>
+      </div>
+      <div class="score-total">
+        <div class="cat">Total Score</div>
+        <div class="pts">44</div>
+        <div class="max">/ 100</div>
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:20px;">
+      <strong>Score projection after fixes</strong>
+      Unblock AI crawlers + add schema + write meta descriptions = <strong>~65 / 100</strong> (no new content needed).
+      Add city landing pages + KI pillar page + topic clusters = <strong>75+ / 100</strong>.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       3. GEO CRITICAL FINDING
+  ══════════════════════════════════════════ -->
+  <section id="geo-critical">
+    <h2><span class="emoji">🤖</span> GEO Critical Finding — AI Crawlers Fully Blocked</h2>
+
+    <div class="alert alert-critical">
+      <strong>This is the single highest-priority issue for 2026.</strong>
+      The <code>robots.txt</code> explicitly disallows every major AI crawler with <code>Disallow: /</code>.
+    </div>
+
+    <h3>Blocked crawlers</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Crawler</th><th>AI System Affected</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td><code>GPTBot</code></td><td>ChatGPT (OpenAI)</td><td>fff-online.com never cited in ChatGPT answers</td></tr>
+          <tr><td><code>ClaudeBot</code></td><td>Claude (Anthropic)</td><td>fff-online.com never cited in Claude answers</td></tr>
+          <tr><td><code>Google-Extended</code></td><td>Google AI Overviews</td><td>Excluded from AI-generated summaries at top of SERPs</td></tr>
+          <tr><td><code>meta-externalagent</code></td><td>Meta AI (WhatsApp, Instagram)</td><td>Not cited by Meta AI</td></tr>
+          <tr><td><code>Applebot-Extended</code></td><td>Apple Intelligence / Siri</td><td>Not cited by Apple AI</td></tr>
+          <tr><td><code>Amazonbot</code></td><td>Alexa / Amazon AI</td><td>Not cited by Amazon AI</td></tr>
+          <tr><td><code>Bytespider</code></td><td>TikTok / ByteDance AI</td><td>Not cited by ByteDance AI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The fix</h3>
+    <p>Remove AI-training scrapers (keep <code>CCBot</code> blocked — that's Common Crawl for model training), but unblock the inference/retrieval crawlers:</p>
+    <div class="alert alert-success">
+      <strong>Remove these lines from robots.txt:</strong><br>
+      <code>User-agent: GPTBot</code> &nbsp;·&nbsp;
+      <code>User-agent: ClaudeBot</code> &nbsp;·&nbsp;
+      <code>User-agent: Google-Extended</code> &nbsp;·&nbsp;
+      <code>User-agent: meta-externalagent</code> &nbsp;·&nbsp;
+      <code>User-agent: Applebot-Extended</code> &nbsp;·&nbsp;
+      <code>User-agent: Amazonbot</code><br><br>
+      <strong>Keep blocked</strong> (actual training scrapers): <code>CCBot</code>, <code>ia_archiver</code>
+    </div>
+
+    <h3>Additional GEO recommendations</h3>
+    <ul style="padding-left:20px; margin-top:8px;">
+      <li style="margin-bottom:8px;"><strong>Add structured data</strong> — AI models parse JSON-LD schema to extract entity facts. Course, Event, FAQ, and Organization schema make fff-online.com easily citable.</li>
+      <li style="margin-bottom:8px;"><strong>Write entity descriptions</strong> — Add a clear "Über FFF" paragraph on the homepage with: who you are, what you offer, where (Germany-wide), since when, key differentiator. AI systems favor declarative factual statements.</li>
+      <li style="margin-bottom:8px;"><strong>Add <code>speakable</code> schema</strong> — Marks which content AI should surface as direct answers.</li>
+      <li style="margin-bottom:8px;"><strong>Leverage existing FAQs</strong> — FAQ sections on course pages are gold for AI citation. Unblock crawlers + add FAQPage schema = immediate GEO wins.</li>
+      <li style="margin-bottom:8px;"><strong>E-E-A-T signals</strong> — Named instructors (e.g. Dr. Matthias Hettl) are strong. Add author bio schema. Move AI-content disclosure from blog listing lede to individual post footers.</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       4. KEYWORD OPPORTUNITIES
+  ══════════════════════════════════════════ -->
+  <section id="keywords">
+    <h2><span class="emoji">🔍</span> Keyword Opportunity Table</h2>
+    <p>25 keyword opportunities ranked by opportunity score. Focus on High-scored terms first.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Keyword</th>
+            <th>Est. Difficulty</th>
+            <th>Opportunity</th>
+            <th>Intent</th>
+            <th>Recommended Content Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Führungskräfte Weiterbildung</td><td>High</td><td><span class="badge badge-opp-high">High</span></td><td>Commercial</td><td>Category landing page</td></tr>
+          <tr><td>2</td><td>Führungsseminar</td><td>High</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>Category landing page</td></tr>
+          <tr><td>3</td><td>Neu als Führungskraft Seminar</td><td>Medium</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>Dedicated landing page</td></tr>
+          <tr><td>4</td><td>Führen ohne Vorgesetztenfunktion</td><td>Low–Med</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>Landing page + blog guide</td></tr>
+          <tr><td>5</td><td>Schwierige Mitarbeitergespräche führen</td><td>Medium</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>Optimise existing course page</td></tr>
+          <tr><td>6</td><td>KI in der Führung Seminar</td><td>Low–Med</td><td><span class="badge badge-opp-high">High</span></td><td>Commercial</td><td>Pillar page + course cluster</td></tr>
+          <tr><td>7</td><td>Hybride Führung Seminar</td><td>Low–Med</td><td><span class="badge badge-opp-high">High</span></td><td>Commercial</td><td>Landing page + blog post</td></tr>
+          <tr><td>8</td><td>Digital Leadership Schulung</td><td>Medium</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>Landing page</td></tr>
+          <tr><td>9</td><td>Führungskräfte Seminar Frankfurt</td><td>Low</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>City landing page</td></tr>
+          <tr><td>10</td><td>Führungskräfte Seminar München</td><td>Low</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>City landing page</td></tr>
+          <tr><td>11</td><td>Führungskräfte Seminar Hamburg</td><td>Low</td><td><span class="badge badge-opp-high">High</span></td><td>Transactional</td><td>City landing page</td></tr>
+          <tr><td>12</td><td>KI-Transformation Leader IHK</td><td>Low</td><td><span class="badge badge-opp-high">High</span></td><td>Commercial</td><td>Course + pillar content</td></tr>
+          <tr><td>13</td><td>Change Management Seminar</td><td>High</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Transactional</td><td>Topic category + blog cluster</td></tr>
+          <tr><td>14</td><td>Inhouse Führungstraining</td><td>Low</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Commercial</td><td>Inhouse landing page</td></tr>
+          <tr><td>15</td><td>Vom Mitarbeiter zur Führungskraft</td><td>Medium</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Informational / Trans.</td><td>Long-form guide + course</td></tr>
+          <tr><td>16</td><td>Führungskompetenzen entwickeln</td><td>Medium</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Informational</td><td>Blog pillar post</td></tr>
+          <tr><td>17</td><td>Wie werde ich Führungskraft</td><td>Low</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Informational</td><td>Long-form guide</td></tr>
+          <tr><td>18</td><td>Führungskräfte Coaching online</td><td>Medium</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Commercial</td><td>Landing page</td></tr>
+          <tr><td>19</td><td>Management Lehrgang Zertifikat</td><td>Medium</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Commercial</td><td>Lehrgang overview page</td></tr>
+          <tr><td>20</td><td>Teamführung Seminar</td><td>Low–Med</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Transactional</td><td>Landing page</td></tr>
+          <tr><td>21</td><td>Führen auf Distanz Seminar</td><td>Low</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Transactional</td><td>Landing page</td></tr>
+          <tr><td>22</td><td>Führungskraft Gesprächsführung</td><td>Low</td><td><span class="badge badge-opp-low">Low</span></td><td>Informational</td><td>Blog post</td></tr>
+          <tr><td>23</td><td>Projektmanagement Führungskräfte</td><td>Medium</td><td><span class="badge badge-opp-low">Low</span></td><td>Commercial</td><td>Landing page</td></tr>
+          <tr><td>24</td><td>Führungskräfte Seminar Köln</td><td>Low</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Transactional</td><td>City landing page</td></tr>
+          <tr><td>25</td><td>Führungskräfte Seminar Berlin</td><td>Low</td><td><span class="badge badge-opp-medium">Medium</span></td><td>Transactional</td><td>City landing page</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       5. ON-PAGE ISSUES
+  ══════════════════════════════════════════ -->
+  <section id="onpage">
+    <h2><span class="emoji">📄</span> On-Page Issues</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Page / Area</th><th>Issue</th><th>Severity</th><th>Recommended Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>All <code>/kurs/</code> pages</td>
+            <td>No meta description on any course page</td>
+            <td><span class="badge badge-critical">Critical</span></td>
+            <td>Write unique 150–160 char meta descriptions; include primary keyword + "Jetzt buchen" CTA</td>
+          </tr>
+          <tr>
+            <td>Homepage</td>
+            <td>Meta description missing or not surfaced to crawlers</td>
+            <td><span class="badge badge-critical">Critical</span></td>
+            <td>Write compelling homepage meta: who FFF is, key USP, CTA</td>
+          </tr>
+          <tr>
+            <td>All course pages</td>
+            <td>Course / Event / Offer schema entirely absent despite having price, dates, locations</td>
+            <td><span class="badge badge-critical">Critical</span></td>
+            <td>Add JSON-LD <code>Course</code>, <code>Event</code>, <code>Offer</code> schema to every course page</td>
+          </tr>
+          <tr>
+            <td>All course pages</td>
+            <td>FAQPage schema missing despite FAQ sections being present on pages</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Add <code>FAQPage</code> JSON-LD — unlocks FAQ accordion rich results in SERPs</td>
+          </tr>
+          <tr>
+            <td><code>/seminare-weiterbildung/</code></td>
+            <td>H1 reads "Die Weiterbildungsthemen - Forum für Führungskräfte" — not keyword-targeted</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Change to "Seminare &amp; Weiterbildungen für Führungskräfte"</td>
+          </tr>
+          <tr>
+            <td><code>/blog/</code></td>
+            <td>Title tag is just "Blog" — zero keyword signal</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Change to "Führungskräfte Blog — Tipps &amp; Wissen | Forum für Führungskräfte"</td>
+          </tr>
+          <tr>
+            <td><code>/blog/</code></td>
+            <td>Post publication dates not visible on listing page</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Show dates — Google uses freshness signals; hidden dates hurt E-E-A-T trust</td>
+          </tr>
+          <tr>
+            <td>Site-wide</td>
+            <td>Organization &amp; LocalBusiness schema missing on homepage</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Add JSON-LD: name, address (Wiesbaden), phone, logo, sameAs links</td>
+          </tr>
+          <tr>
+            <td>Course page — "Umgang mit schwierigen Mitarbeitenden"</td>
+            <td>Title: "Seminar schwierige Mitarbeitergespräche führen" ≠ H1: "Umgang mit schwierigen Mitarbeitenden"</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td>Align title tag and H1 — pick the higher-volume keyword and use consistently</td>
+          </tr>
+          <tr>
+            <td>Site-wide</td>
+            <td>Most images missing descriptive alt text</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td>Add keyword-descriptive alt text to all seminar-related images</td>
+          </tr>
+          <tr>
+            <td>Site-wide</td>
+            <td>No <code>BreadcrumbList</code> schema</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td>Add breadcrumb schema — improves SERP display and crawl efficiency</td>
+          </tr>
+          <tr>
+            <td><code>/blog/</code></td>
+            <td>"Artikel können mit KI erstellt sein" disclosure prominently placed at top of blog listing</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td>Move to post footer — leading with an AI disclaimer damages E-E-A-T perception</td>
+          </tr>
+          <tr>
+            <td>Site-wide</td>
+            <td>No topic-cluster internal linking strategy (pillar ↔ spoke)</td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td>Build hub-and-spoke: each topic category page links to related courses and blog posts bidirectionally</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       6. CONTENT GAP ANALYSIS
+  ══════════════════════════════════════════ -->
+  <section id="content-gaps">
+    <h2><span class="emoji">📊</span> Content Gap Analysis</h2>
+    <p>Topics competitors rank for that fff-online.com does not cover, or covers inadequately.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Topic / Keyword</th><th>Why It Matters</th><th>Recommended Format</th><th>Priority</th><th>Effort</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>City landing pages</strong><br><small>Frankfurt, München, Hamburg, Köln, Berlin, Düsseldorf</small></td>
+            <td>Seminars already run in these cities; local searches have high commercial intent and low competition. Competitors are not aggressively targeting city-level queries.</td>
+            <td>City landing pages with embedded seminar dates</td>
+            <td><span class="badge badge-critical">High</span></td>
+            <td>Moderate (half-day each)</td>
+          </tr>
+          <tr>
+            <td><strong>"Wie werde ich Führungskraft?"</strong></td>
+            <td>Awareness-stage; high search volume; Haufe and IHK rank here. Drives top-of-funnel traffic that converts to course bookings.</td>
+            <td>Long-form guide (1,500–2,000 words)</td>
+            <td><span class="badge badge-critical">High</span></td>
+            <td>Moderate (half-day)</td>
+          </tr>
+          <tr>
+            <td><strong>KI in der Führung — Pillar Page</strong></td>
+            <td>AI in leadership is the #1 trending executive training topic in 2026. FFF offers courses but has no dedicated SEO landing page or comprehensive guide.</td>
+            <td>Pillar page (2,000+ words) + supporting blog posts</td>
+            <td><span class="badge badge-critical">High</span></td>
+            <td>Substantial (multi-day)</td>
+          </tr>
+          <tr>
+            <td><strong>"Führen ohne Vorgesetztenfunktion" Guide</strong></td>
+            <td>FFF already offers this course — a unique niche. Building content authority around it reinforces ranking ownership for this specific term.</td>
+            <td>Long-form blog guide + FAQ</td>
+            <td><span class="badge badge-critical">High</span></td>
+            <td>Moderate (half-day)</td>
+          </tr>
+          <tr>
+            <td><strong>Change Management Topic Cluster</strong></td>
+            <td>Change management rose to #3 in executive training searches (partly driven by AI transformation pressures). FFF likely covers it but no SEO ownership is visible.</td>
+            <td>Topic category page + 3–4 blog posts</td>
+            <td><span class="badge badge-critical">High</span></td>
+            <td>Substantial (multi-day)</td>
+          </tr>
+          <tr>
+            <td><strong>Hybride Führung — Comprehensive Guide</strong></td>
+            <td>Hybrid leadership is an evergreen, growing topic post-pandemic. No dedicated page found on the site.</td>
+            <td>Landing page + blog cluster</td>
+            <td><span class="badge badge-high">Medium</span></td>
+            <td>Moderate (half-day)</td>
+          </tr>
+          <tr>
+            <td><strong>Führungsseminar Präsenz vs. Online Comparison</strong></td>
+            <td>Captures decision-stage searchers comparing formats. Competitors do not do this well — a quick win differentiator.</td>
+            <td>Comparison landing page</td>
+            <td><span class="badge badge-high">Medium</span></td>
+            <td>Quick win (1–2 hrs)</td>
+          </tr>
+          <tr>
+            <td><strong>Glossary / Lexikon der Führung</strong></td>
+            <td>"Was ist [Begriff]" queries (servant leadership, situative Führung, etc.) drive informational traffic and build topical authority.</td>
+            <td>Glossary hub (30–50 entries)</td>
+            <td><span class="badge badge-high">Medium</span></td>
+            <td>Substantial (multi-day)</td>
+          </tr>
+          <tr>
+            <td><strong>Testimonials / Case Studies Page</strong></td>
+            <td>The "65,000 Teilnehmer" claim is powerful but unsubstantiated. Competitors use success stories. Critical for E-E-A-T and conversion.</td>
+            <td>Testimonials / Case Studies page</td>
+            <td><span class="badge badge-high">Medium</span></td>
+            <td>Moderate (half-day)</td>
+          </tr>
+          <tr>
+            <td><strong>Lehrgang Comparison Page</strong></td>
+            <td>Buyers comparing certification programs need a side-by-side view. Currently no such page visible on the site.</td>
+            <td>Comparison table landing page</td>
+            <td><span class="badge badge-high">Medium</span></td>
+            <td>Quick win (1–2 hrs)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       7. TECHNICAL SEO CHECKLIST
+  ══════════════════════════════════════════ -->
+  <section id="technical">
+    <h2><span class="emoji">⚙️</span> Technical SEO Checklist</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Check</th><th>Status</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTTPS / SSL</td><td><span class="badge badge-pass">✓ Pass</span></td><td>Site serves correctly over HTTPS</td></tr>
+          <tr><td>robots.txt present</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Present — but blocks all AI crawlers (see GEO section)</td></tr>
+          <tr><td>XML Sitemap</td><td><span class="badge badge-pass">✓ Pass</span></td><td>Sitemap index with 4 sub-sitemaps (posts, pages, events, themengebiet); last updated May 4, 2026</td></tr>
+          <tr><td>Yoast SEO plugin</td><td><span class="badge badge-pass">✓ Pass</span></td><td>Installed and generating sitemaps correctly</td></tr>
+          <tr><td>WordPress security</td><td><span class="badge badge-pass">✓ Pass</span></td><td><code>/wp-admin/</code> and <code>/wp-includes/</code> properly disallowed in robots.txt</td></tr>
+          <tr><td>AI Crawler Access (GEO)</td><td><span class="badge badge-fail">✗ Critical Fail</span></td><td>GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, meta-externalagent, Amazonbot — all blocked</td></tr>
+          <tr><td>Course schema (Course / Event / Offer)</td><td><span class="badge badge-fail">✗ Fail</span></td><td>No schema found on course pages despite having price, dates, and locations</td></tr>
+          <tr><td>FAQ schema (FAQPage)</td><td><span class="badge badge-fail">✗ Fail</span></td><td>FAQ sections exist on course pages but no JSON-LD markup</td></tr>
+          <tr><td>Organization / LocalBusiness schema</td><td><span class="badge badge-fail">✗ Fail</span></td><td>Missing on homepage — prevents Knowledge Panel and entity recognition</td></tr>
+          <tr><td>BreadcrumbList schema</td><td><span class="badge badge-fail">✗ Fail</span></td><td>Not detected anywhere on site</td></tr>
+          <tr><td>HowTo schema</td><td><span class="badge badge-fail">✗ Fail</span></td><td>Blog posts could use this — not implemented</td></tr>
+          <tr><td>Meta descriptions — site-wide</td><td><span class="badge badge-fail">✗ Fail</span></td><td>Missing on multiple core pages including most course pages</td></tr>
+          <tr><td>Mobile-friendliness</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Not independently tested — WordPress theme likely responsive but not verified</td></tr>
+          <tr><td>Page speed</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Not measured — WordPress sites often have render-blocking scripts. Run PageSpeed Insights.</td></tr>
+          <tr><td>Core Web Vitals</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Not measured — test with Google CrUX or PageSpeed Insights</td></tr>
+          <tr><td>Content freshness signals</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Blog post dates not visible on listing page — hurts freshness perception</td></tr>
+          <tr><td>Canonical tags</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Yoast should handle these — not independently verified for course/event duplicate URLs</td></tr>
+          <tr><td>Image alt text</td><td><span class="badge badge-fail">✗ Fail</span></td><td>Most images missing descriptive alt text across the site</td></tr>
+          <tr><td>Internal linking strategy</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>Links exist but no systematic topic-cluster structure (pillar ↔ spoke)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       8. COMPETITOR COMPARISON
+  ══════════════════════════════════════════ -->
+  <section id="competitors">
+    <h2><span class="emoji">🏆</span> Competitor Comparison</h2>
+    <p>Benchmarked against the two dominant competitors in the German executive training market.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>fff-online.com</th><th>Haufe Akademie</th><th>IHK Akademien</th><th>Winner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Seminar volume</td><td>Hundreds</td><td>3,500+ programs</td><td>400+ per region</td><td class="winner-comp">Haufe</td></tr>
+          <tr><td>Trainer network</td><td>Regional experts</td><td>2,600+ trainers</td><td>Institutional faculty</td><td class="winner-comp">Haufe</td></tr>
+          <tr><td>Domain authority</td><td>Moderate</td><td>Very strong</td><td>Very strong (institutional)</td><td class="winner-comp">Competitors</td></tr>
+          <tr><td>Content depth / blog</td><td>Growing (AI-assisted)</td><td>Extensive blog</td><td>Limited blog</td><td class="winner-comp">Haufe</td></tr>
+          <tr><td>Schema markup</td><td class="winner-comp">None detected</td><td>Partial (events, courses)</td><td>Partial</td><td class="winner-comp">Competitors</td></tr>
+          <tr><td>AI crawler access (GEO)</td><td class="winner-comp">All blocked ✗</td><td>Likely open ✓</td><td>Likely open ✓</td><td class="winner-comp">Competitors</td></tr>
+          <tr><td>City-specific pages</td><td class="winner-comp">None ✗</td><td>City seminar pages ✓</td><td>Regional IHK centers ✓</td><td class="winner-comp">Competitors</td></tr>
+          <tr><td>Certification credibility</td><td>TALENTUS certificates</td><td>Haufe certificates</td><td>IHK-recognized ✓✓</td><td class="winner-comp">IHK</td></tr>
+          <tr><td>Topic cluster depth</td><td>Moderate</td><td>Strong</td><td>Moderate</td><td class="winner-comp">Haufe</td></tr>
+          <tr><td><strong>Niche specialisation</strong></td><td class="winner-you">Deep (leadership/exec) ✓</td><td>Broad portfolio</td><td>Broad portfolio</td><td class="winner-you">FFF</td></tr>
+          <tr><td><strong>Practitioner instructors</strong></td><td class="winner-you">Named + credentialed ✓</td><td>Large anonymous pool</td><td>Institutional</td><td class="winner-you">FFF</td></tr>
+          <tr><td><strong>Inhouse flexibility</strong></td><td class="winner-you">Strong ✓</td><td>Available</td><td>Available</td><td class="winner-you">FFF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-info" style="margin-top:16px;">
+      <strong>FFF's defensible advantages</strong><br>
+      Niche specialisation in executive/leadership training, named practitioner instructors with verifiable credentials,
+      flexible inhouse formats, and the TALENTUS ecosystem are real differentiators. These are strong —
+      but currently invisible to AI and underserved in SERPs due to the technical gaps identified above.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       9. PRIORITIZED ACTION PLAN
+  ══════════════════════════════════════════ -->
+  <section id="action-plan">
+    <h2><span class="emoji">🚀</span> Prioritized Action Plan</h2>
+
+    <div class="action-grid">
+
+      <!-- Quick Wins -->
+      <div class="action-card">
+        <div class="action-card-header quick">⚡ Quick Wins — Do This Week</div>
+        <ul>
+          <li>
+            <div class="action-title">1. Unblock AI crawlers in robots.txt</div>
+            <div>Remove GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, meta-externalagent from Disallow: /</div>
+            <div class="action-meta">
+              <span>🔴 Critical impact</span>
+              <span>⏱ 15 min</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">2. Write meta descriptions for all course pages</div>
+            <div>150–160 chars, include primary keyword + "Jetzt buchen" CTA. Use Yoast per-page field.</div>
+            <div class="action-meta">
+              <span>🔴 High impact</span>
+              <span>⏱ 2–4 hrs</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">3. Add FAQPage JSON-LD to course pages</div>
+            <div>FAQ content already exists on pages — just needs JSON-LD markup to unlock rich results.</div>
+            <div class="action-meta">
+              <span>🟠 High impact</span>
+              <span>⏱ 2–3 hrs</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">4. Fix H1 on /seminare-weiterbildung/</div>
+            <div>Change to "Seminare &amp; Weiterbildungen für Führungskräfte" — simple CMS edit.</div>
+            <div class="action-meta">
+              <span>🟠 High impact</span>
+              <span>⏱ 5 min</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">5. Fix blog title tag</div>
+            <div>From "Blog" → "Führungskräfte Blog — Tipps &amp; Wissen | Forum für Führungskräfte"</div>
+            <div class="action-meta">
+              <span>🟡 Medium impact</span>
+              <span>⏱ 5 min</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">6. Show publication dates on blog listing</div>
+            <div>Dates build trust, support E-E-A-T, and help Google evaluate content freshness.</div>
+            <div class="action-meta">
+              <span>🟡 Medium impact</span>
+              <span>⏱ 30 min</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">7. Move AI-content disclosure</div>
+            <div>Remove from blog listing lede; place in individual post footers instead.</div>
+            <div class="action-meta">
+              <span>🟡 Medium impact</span>
+              <span>⏱ 15 min</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Strategic Investments -->
+      <div class="action-card">
+        <div class="action-card-header strategic">📈 Strategic Investments — This Quarter</div>
+        <ul>
+          <li>
+            <div class="action-title">1. Implement Course + Event + Organization schema site-wide</div>
+            <div>JSON-LD for all seminar pages (Course, Event with dates/locations/price, Offer, Organization on homepage). Enables rich results.</div>
+            <div class="action-meta">
+              <span>🔴 High impact</span>
+              <span>⏱ 1–2 dev days</span>
+              <span>Dep: Developer</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">2. Build city-specific landing pages (6 cities)</div>
+            <div>Frankfurt, München, Hamburg, Köln, Berlin, Düsseldorf — each targeting "[Thema] Seminar [Stadt]" with embedded seminar dates.</div>
+            <div class="action-meta">
+              <span>🔴 High impact</span>
+              <span>⏱ 2–3 days</span>
+              <span>Dep: Schedule data</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">3. Create "KI in der Führung" pillar page</div>
+            <div>2,000+ word guide covering AI leadership trends, tools, applications. Link to all related seminars and blog posts.</div>
+            <div class="action-meta">
+              <span>🔴 High impact</span>
+              <span>⏱ 1 day</span>
+              <span>Dep: SME input</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">4. "Wie werde ich Führungskraft?" awareness guide</div>
+            <div>Long-form top-of-funnel guide with CTAs to relevant seminars. Captures early-stage audience before competitors do.</div>
+            <div class="action-meta">
+              <span>🟠 Medium-High impact</span>
+              <span>⏱ Half day</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">5. GEO optimisation pass</div>
+            <div>Beyond unblocking crawlers: add speakable schema, write entity summaries, optimise FAQ markup for AI citation.</div>
+            <div class="action-meta">
+              <span>🔴 High GEO impact</span>
+              <span>⏱ 1 dev + 1 content day</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">6. Image alt text audit — site-wide</div>
+            <div>Add descriptive, keyword-relevant alt text to all seminar/course images across the site.</div>
+            <div class="action-meta">
+              <span>🟡 Medium impact</span>
+              <span>⏱ Half day</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">7. Topic cluster internal linking overhaul</div>
+            <div>Each category page becomes a pillar hub linking to all related /kurs/ pages and blog posts bidirectionally.</div>
+            <div class="action-meta">
+              <span>🟠 Medium-High impact</span>
+              <span>⏱ 1 day</span>
+              <span>Dep: Content audit</span>
+            </div>
+          </li>
+          <li>
+            <div class="action-title">8. Change Management topic cluster</div>
+            <div>Create a category landing page + 3 supporting blog posts. Fast-rising keyword space (#3 in 2026 executive training searches).</div>
+            <div class="action-meta">
+              <span>🟠 Medium-High impact</span>
+              <span>⏱ 2–3 days</span>
+              <span>Dep: Editorial calendar</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<footer>
+  <p>SEO / GEO Audit — <a href="https://www.fff-online.com" target="_blank">fff-online.com</a> — Forum für Führungskräfte (TALENTUS GmbH)</p>
+  <p style="margin-top:6px;">Audit generated May 2026 &nbsp;·&nbsp; Overall score: <strong>44 / 100</strong> &nbsp;·&nbsp; Audit type: Full Site + GEO</p>
+</footer>
+
+</body>
+</html>
